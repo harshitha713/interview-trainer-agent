@@ -1,0 +1,459 @@
+{
+  "roles": {
+    "Software Engineer": {
+      "aliases": [
+        "software developer",
+        "swe",
+        "full stack developer",
+        "backend developer",
+        "frontend developer",
+        "programmer"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "What is the difference between an array and a linked list?",
+          "model_answer": "An array stores elements in contiguous memory with O(1) index access but O(n) insertion/deletion in the middle, since elements must shift. A linked list stores elements as nodes with pointers, giving O(1) insertion/deletion at a known position but O(n) access time since traversal is required. Choose arrays for fast random access and linked lists for frequent insertions/deletions.",
+          "tips": "Always support your answer with time complexity and a real use case (e.g., arrays for lookup tables, linked lists for LRU caches)."
+        },
+        {
+          "level": "Entry",
+          "question": "Explain the concept of Object-Oriented Programming and its four pillars.",
+          "model_answer": "OOP is a programming paradigm based on objects that bundle data and behavior. The four pillars are: Encapsulation (bundling data with methods and restricting direct access), Abstraction (exposing only necessary details), Inheritance (reusing behavior across a class hierarchy), and Polymorphism (objects taking many forms via method overriding/overloading).",
+          "tips": "Give a one-line real-world example for each pillar; interviewers value concise, applied explanations over textbook definitions."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you design a URL shortening service like bit.ly?",
+          "model_answer": "Key components: a hashing/encoding scheme (e.g., base62 of an auto-increment ID) to generate short codes, a key-value store (Redis/DynamoDB) for O(1) lookups, a redirect service, and analytics tracking. Discuss scaling with read replicas, caching hot URLs, and handling collisions.",
+          "tips": "Structure system design answers as: requirements -> back-of-envelope estimation -> high-level design -> deep dive -> trade-offs."
+        },
+        {
+          "level": "Mid",
+          "question": "What is the difference between SQL and NoSQL databases, and when would you choose one over the other?",
+          "model_answer": "SQL databases are relational, enforce ACID transactions, and use fixed schemas, making them ideal for structured data with complex relationships (e.g., financial systems). NoSQL databases (document, key-value, columnar, graph) offer flexible schemas and horizontal scalability, suited for high-throughput, semi-structured, or rapidly evolving data (e.g., product catalogs, session stores).",
+          "tips": "Mention CAP theorem trade-offs (consistency vs availability) to show depth."
+        },
+        {
+          "level": "Senior",
+          "question": "How do you approach designing a system for high availability and fault tolerance?",
+          "model_answer": "Eliminate single points of failure through redundancy (multi-AZ/region deployments), use load balancers with health checks, implement circuit breakers and retries with exponential backoff, design for graceful degradation, and use asynchronous messaging (queues) to decouple services. Monitor with SLOs/SLIs and run chaos engineering tests.",
+          "tips": "Reference specific patterns (circuit breaker, bulkhead, saga) and mention how you'd measure success via SLAs."
+        },
+        {
+          "level": "Senior",
+          "question": "How do you mentor junior engineers while still delivering on your own deliverables?",
+          "model_answer": "Set clear expectations, pair-program on complex tasks, review code with constructive, specific feedback, delegate well-scoped tasks with buffer time, and protect focus blocks for your own work. Track mentoring as part of your own goals rather than treating it as overhead.",
+          "tips": "Use the STAR method and quantify impact, e.g., 'reduced onboarding time by X weeks.'"
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a time you disagreed with a technical decision made by your team lead.",
+        "Describe a bug that was very difficult to track down. How did you find and fix it?",
+        "Tell me about a time you had to learn a new technology quickly to complete a project.",
+        "Describe a situation where you had to balance code quality with a tight deadline."
+      ],
+      "industry_expectations": "Software engineering interviews typically combine data structures & algorithms rounds, system design (for mid/senior roles), a coding round (often on a shared editor or platform like HackerRank/LeetCode style), and behavioral rounds assessing collaboration and ownership. Candidates are expected to think aloud, clarify requirements before coding, and discuss trade-offs rather than just producing a working solution.",
+      "core_skills": [
+        "Data Structures",
+        "Algorithms",
+        "System Design",
+        "Git",
+        "REST APIs",
+        "SQL",
+        "Object-Oriented Design",
+        "Debugging",
+        "Python",
+        "Java",
+        "JavaScript"
+      ],
+      "nice_to_have_skills": [
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "Microservices",
+        "AWS",
+        "Azure",
+        "GCP",
+        "Scalability",
+        "Unit Testing"
+      ]
+    },
+    "Data Scientist": {
+      "aliases": [
+        "data science",
+        "ml engineer",
+        "machine learning engineer",
+        "ai engineer"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "What is the difference between supervised and unsupervised learning?",
+          "model_answer": "Supervised learning trains a model on labeled data to predict an output (classification/regression), e.g., predicting house prices. Unsupervised learning finds patterns in unlabeled data, such as clustering (k-means) or dimensionality reduction (PCA), used when no ground truth labels exist.",
+          "tips": "Give one concrete algorithm example for each to show applied understanding."
+        },
+        {
+          "level": "Entry",
+          "question": "Explain overfitting and how you would prevent it.",
+          "model_answer": "Overfitting happens when a model learns noise in the training data instead of the underlying pattern, performing well on training data but poorly on unseen data. Prevention techniques include cross-validation, regularization (L1/L2), pruning, dropout (for neural nets), gathering more data, and simplifying the model.",
+          "tips": "Mention how you'd detect it: a large gap between training and validation performance."
+        },
+        {
+          "level": "Mid",
+          "question": "How do you handle imbalanced datasets in a classification problem?",
+          "model_answer": "Techniques include resampling (oversampling minority class with SMOTE, undersampling majority class), using class-weighted loss functions, choosing appropriate metrics (precision, recall, F1, PR-AUC instead of accuracy), and ensemble methods like balanced random forests.",
+          "tips": "Emphasize that accuracy is misleading for imbalanced data; always mention the right evaluation metric."
+        },
+        {
+          "level": "Mid",
+          "question": "Walk me through how you would evaluate a machine learning model in production.",
+          "model_answer": "Monitor offline metrics at training time, then track online metrics post-deployment: prediction latency, data/concept drift, business KPIs tied to model output, and A/B test results against a baseline. Set up alerting for performance degradation and a retraining pipeline.",
+          "tips": "Show you understand the ML lifecycle, not just model building \u2014 this signals production readiness."
+        },
+        {
+          "level": "Senior",
+          "question": "How would you design an end-to-end ML pipeline for a recommendation system at scale?",
+          "model_answer": "Cover data ingestion (event streams), feature store design, offline training with periodic retraining, candidate generation + ranking two-stage architecture, online serving with low latency (caching, approximate nearest neighbor search), and a feedback loop for continuous evaluation (CTR, engagement) with guardrails against feedback loops/bias.",
+          "tips": "Discuss trade-offs between batch and real-time inference, and how you'd handle cold-start users/items."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a time your model's predictions were wrong in production. How did you handle it?",
+        "Describe a project where you had to explain a complex technical result to a non-technical stakeholder.",
+        "Tell me about a time you had to make a decision with incomplete data.",
+        "Describe how you prioritized between exploratory analysis and delivering a working model under a deadline."
+      ],
+      "industry_expectations": "Data science interviews usually include a statistics/probability round, a coding round (Python/SQL), a case study or take-home project, and a communication round evaluating how well you explain models to business stakeholders. Candidates should be ready to discuss real projects end-to-end, including data cleaning decisions and business impact, not just model architecture.",
+      "core_skills": [
+        "Python",
+        "Statistics",
+        "Machine Learning",
+        "Pandas",
+        "SQL",
+        "Model Evaluation",
+        "Feature Engineering",
+        "Data Visualization",
+        "NumPy"
+      ],
+      "nice_to_have_skills": [
+        "Deep Learning",
+        "MLOps",
+        "A/B Testing",
+        "Spark",
+        "TensorFlow",
+        "PyTorch",
+        "Cloud ML"
+      ]
+    },
+    "Data Analyst": {
+      "aliases": [
+        "business intelligence analyst",
+        "bi analyst",
+        "reporting analyst"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "Write a SQL query to find the second-highest salary from an Employees table.",
+          "model_answer": "SELECT MAX(salary) AS second_highest FROM Employees WHERE salary < (SELECT MAX(salary) FROM Employees); Alternatively, use DENSE_RANK() in a window function for a more scalable, generalizable Nth-highest solution.",
+          "tips": "Mention edge cases: ties in salary, and what happens if fewer than 2 distinct salaries exist."
+        },
+        {
+          "level": "Entry",
+          "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+          "model_answer": "INNER JOIN returns only rows with matching values in both tables. LEFT JOIN returns all rows from the left table plus matched rows from the right table, filling unmatched right-side columns with NULL.",
+          "tips": "Draw or describe a simple Venn diagram mentally to explain clearly."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you design a dashboard to track a product's key metrics for leadership?",
+          "model_answer": "Start by identifying the audience's decisions, choose 3-5 north-star and supporting metrics (e.g., DAU/MAU, conversion rate, churn), avoid vanity metrics, use appropriate visualizations (trend lines for time series, funnels for conversion), and include drill-down filters for segment-level analysis.",
+          "tips": "Emphasize starting from business questions, not available data \u2014 this shows analytical maturity."
+        },
+        {
+          "level": "Mid",
+          "question": "A stakeholder says 'revenue is down, find out why.' How do you approach this?",
+          "model_answer": "Break the problem down: is it volume or price driven? Segment by product, geography, channel, and customer cohort to isolate where the decline originates. Check for external factors (seasonality, marketing spend changes) and validate with a hypothesis-driven approach before concluding causation.",
+          "tips": "Show structured problem decomposition (MECE) rather than jumping straight to a guess."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a time your analysis changed a business decision.",
+        "Describe a time you found an error in a report after it was already shared. What did you do?",
+        "Tell me about a time you had to say no to a stakeholder's request."
+      ],
+      "industry_expectations": "Data analyst interviews focus heavily on SQL proficiency, Excel/spreadsheet skills, dashboarding tools (Tableau/Power BI), and case-style business problems. Communication and stakeholder management are assessed as much as technical correctness.",
+      "core_skills": [
+        "SQL",
+        "Excel",
+        "Data Visualization",
+        "Tableau",
+        "Power BI",
+        "Statistics",
+        "Reporting",
+        "Data Cleaning"
+      ],
+      "nice_to_have_skills": [
+        "Python",
+        "R",
+        "A/B Testing",
+        "ETL",
+        "Google Analytics"
+      ]
+    },
+    "Product Manager": {
+      "aliases": [
+        "pm",
+        "product owner",
+        "associate product manager",
+        "apm"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "How would you prioritize a product backlog with limited engineering resources?",
+          "model_answer": "Use a framework like RICE (Reach, Impact, Confidence, Effort) or MoSCoW to score features objectively, align priorities with quarterly business goals, and involve engineering early to estimate effort accurately. Revisit priorities regularly as new data comes in.",
+          "tips": "Name a specific framework by name \u2014 interviewers look for structured thinking, not gut-feel answers."
+        },
+        {
+          "level": "Mid",
+          "question": "Design a feature to reduce cart abandonment for an e-commerce app.",
+          "model_answer": "Start with the problem: identify where users drop off in the funnel (checkout page load, payment failure, shipping cost surprise). Propose solutions like saved carts with reminder emails, guest checkout, transparent shipping costs earlier in the flow, and one-click payment options. Define success metrics (cart-to-purchase conversion rate) and propose an A/B test plan.",
+          "tips": "Always tie the solution back to a measurable success metric and mention how you'd test it."
+        },
+        {
+          "level": "Senior",
+          "question": "How do you decide whether to build, buy, or partner for a new capability?",
+          "model_answer": "Evaluate strategic differentiation (is this core to competitive advantage?), time-to-market needs, total cost of ownership, and internal capability/capacity. Build when it's a core differentiator and you have the expertise; buy/partner when speed matters more and the capability is commoditized.",
+          "tips": "Bring a real example from your experience with the trade-offs you weighed."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a product decision you made that you later reversed.",
+        "Describe a time you had to say no to a feature request from a senior stakeholder.",
+        "Tell me about a time data contradicted your product intuition. What did you do?"
+      ],
+      "industry_expectations": "PM interviews typically include product design/case questions, metrics & analytics questions, strategy questions, and behavioral/leadership rounds. Structure and clear communication of trade-offs matter more than arriving at a 'perfect' answer.",
+      "core_skills": [
+        "Product Strategy",
+        "Roadmapping",
+        "Stakeholder Management",
+        "User Research",
+        "Prioritization",
+        "Metrics",
+        "Agile",
+        "Scrum"
+      ],
+      "nice_to_have_skills": [
+        "SQL",
+        "A/B Testing",
+        "Wireframing",
+        "Go-to-Market Strategy",
+        "Figma"
+      ]
+    },
+    "HR / Recruiter": {
+      "aliases": [
+        "human resources",
+        "recruiter",
+        "talent acquisition",
+        "hr generalist"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "How do you screen a resume for a technical role you don't have deep expertise in?",
+          "model_answer": "Focus on quantifiable achievements, career progression, relevant keywords aligned with the job description, and consistency in employment history. Partner with the hiring manager to define must-have vs nice-to-have criteria before screening, and use structured scorecards rather than gut feeling.",
+          "tips": "Mention collaboration with hiring managers \u2014 this signals you understand HR's cross-functional role."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you improve a company's employee retention rate?",
+          "model_answer": "Start with exit interview and engagement survey data to identify root causes (compensation, growth opportunities, manager quality, culture). Propose targeted interventions: career development paths, manager training, competitive benchmarking of compensation, and regular pulse surveys to track improvement.",
+          "tips": "Show a data-driven diagnostic approach before proposing solutions."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a time you had to deliver difficult feedback to an employee.",
+        "Describe how you handled a conflict between two team members.",
+        "Tell me about a time you had to make a decision that was unpopular but necessary for the business."
+      ],
+      "industry_expectations": "HR interviews assess judgment, empathy, confidentiality handling, and knowledge of employment law/policy basics. Behavioral and situational judgment questions dominate over technical ones.",
+      "core_skills": [
+        "Talent Acquisition",
+        "Employee Relations",
+        "HR Policies",
+        "Interviewing",
+        "Onboarding",
+        "Conflict Resolution"
+      ],
+      "nice_to_have_skills": [
+        "HRIS",
+        "Compensation and Benefits",
+        "Employment Law",
+        "Performance Management"
+      ]
+    },
+    "DevOps Engineer": {
+      "aliases": [
+        "site reliability engineer",
+        "sre",
+        "cloud engineer",
+        "platform engineer"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "What is the difference between continuous integration and continuous deployment?",
+          "model_answer": "Continuous Integration (CI) is the practice of frequently merging code changes into a shared repository with automated build and test runs to catch issues early. Continuous Deployment (CD) extends this by automatically releasing every change that passes the pipeline to production, without manual approval (as opposed to Continuous Delivery, which stages a release for manual approval).",
+          "tips": "Clarify the distinction between Continuous Delivery and Continuous Deployment \u2014 a common trip-up point."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you design a CI/CD pipeline for a microservices application?",
+          "model_answer": "Each service has its own pipeline: build -> unit tests -> containerize (Docker) -> push to registry -> deploy to staging -> integration tests -> canary/blue-green deploy to production. Use infrastructure-as-code (Terraform) for environment consistency, and centralized logging/monitoring for observability across services.",
+          "tips": "Mention rollback strategy explicitly \u2014 interviewers often probe on failure handling."
+        },
+        {
+          "level": "Senior",
+          "question": "How do you approach reducing mean time to recovery (MTTR) for production incidents?",
+          "model_answer": "Invest in observability (structured logging, distributed tracing, actionable alerts), maintain clear runbooks, practice incident response through game days/chaos engineering, and conduct blameless postmortems to fix root causes rather than symptoms.",
+          "tips": "Quantify past MTTR improvements with real numbers if you have them."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a major production incident you handled. What was your role?",
+        "Describe a time you had to push back on a deployment because it wasn't ready.",
+        "Tell me about a time you automated a manual, error-prone process."
+      ],
+      "industry_expectations": "DevOps/SRE interviews combine scripting/coding rounds, cloud infrastructure design questions, troubleshooting scenarios, and incident response behavioral questions. On-call experience and ownership mindset are heavily weighted.",
+      "core_skills": [
+        "CI/CD",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "Cloud",
+        "Infrastructure as Code",
+        "Monitoring",
+        "Bash",
+        "Scripting"
+      ],
+      "nice_to_have_skills": [
+        "Terraform",
+        "Ansible",
+        "Site Reliability",
+        "Networking",
+        "AWS",
+        "Azure"
+      ]
+    },
+    "Marketing": {
+      "aliases": [
+        "digital marketing",
+        "marketing manager",
+        "growth marketer",
+        "brand manager"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "How would you measure the success of a marketing campaign?",
+          "model_answer": "Define success metrics upfront based on campaign goals: awareness campaigns track reach/impressions and brand lift; conversion campaigns track CAC, conversion rate, and ROAS. Always compare against a control/baseline and account for attribution windows.",
+          "tips": "Distinguish vanity metrics (likes, impressions) from business-impacting metrics (conversions, revenue)."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you allocate a limited marketing budget across channels?",
+          "model_answer": "Use historical performance data (CAC and ROAS by channel) combined with incrementality testing to avoid over-crediting channels with high organic overlap (e.g., branded search). Start with a baseline allocation, run controlled tests to reallocate toward the highest marginal-return channels, and reserve budget for experimentation on emerging channels.",
+          "tips": "Mention incrementality/marketing mix modeling \u2014 a strong signal of analytical maturity."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a campaign that underperformed. What did you learn?",
+        "Describe a time you had to work closely with sales or product to align on messaging.",
+        "Tell me about a time you had to make a case for budget with limited data."
+      ],
+      "industry_expectations": "Marketing interviews mix case questions (campaign design, budget allocation), analytics questions, and portfolio/past-work discussions. Being able to tie marketing activity to measurable business outcomes is critical.",
+      "core_skills": [
+        "Campaign Management",
+        "SEO",
+        "SEM",
+        "Content Strategy",
+        "Google Analytics",
+        "Social Media Marketing",
+        "Branding"
+      ],
+      "nice_to_have_skills": [
+        "Marketing Automation",
+        "A/B Testing",
+        "CRM",
+        "Budget Management"
+      ]
+    },
+    "Finance / Accounting": {
+      "aliases": [
+        "financial analyst",
+        "accountant",
+        "finance manager"
+      ],
+      "technical_questions": [
+        {
+          "level": "Entry",
+          "question": "Walk me through the three financial statements and how they connect.",
+          "model_answer": "The Income Statement shows revenue, expenses, and net income over a period. The Balance Sheet shows assets, liabilities, and equity at a point in time \u2014 net income flows into retained earnings on the balance sheet. The Cash Flow Statement reconciles net income to actual cash movement across operating, investing, and financing activities, and the ending cash balance ties to the balance sheet's cash line.",
+          "tips": "This is one of the most common finance interview questions \u2014 practice it until you can say it fluently without notes."
+        },
+        {
+          "level": "Mid",
+          "question": "How would you value a company using discounted cash flow (DCF) analysis?",
+          "model_answer": "Project unlevered free cash flows for 5-10 years, estimate a terminal value (Gordon growth or exit multiple method), discount all cash flows back to present value using the WACC, and sum them to get enterprise value. Adjust for net debt to arrive at equity value.",
+          "tips": "Be ready to discuss sensitivity of the valuation to discount rate and growth assumptions."
+        }
+      ],
+      "behavioral_questions": [
+        "Tell me about a time you found a discrepancy in financial data. How did you resolve it?",
+        "Describe a time you had to explain a complex financial concept to a non-finance colleague.",
+        "Tell me about a deadline-driven reporting cycle and how you managed it."
+      ],
+      "industry_expectations": "Finance interviews often include technical questions on accounting/valuation, Excel modeling tests, and behavioral questions on attention to detail and integrity, given the sensitivity of financial data.",
+      "core_skills": [
+        "Financial Statements",
+        "Excel Modeling",
+        "Valuation",
+        "Budgeting",
+        "GAAP",
+        "Financial Analysis"
+      ],
+      "nice_to_have_skills": [
+        "DCF Modeling",
+        "SAP",
+        "ERP",
+        "Forecasting",
+        "Audit"
+      ]
+    }
+  },
+  "generic_behavioral_bank": {
+    "star_method_guide": "Use the STAR method to structure behavioral answers: Situation (brief context), Task (your specific responsibility), Action (what YOU did, step by step), Result (quantified outcome and what you learned). Keep answers to 1.5-2 minutes; avoid rambling.",
+    "questions": [
+      "Tell me about yourself.",
+      "Why do you want to work here?",
+      "What is your greatest strength and how does it apply to this role?",
+      "What is your greatest weakness, and what are you doing to improve it?",
+      "Tell me about a time you failed. What did you learn?",
+      "Describe a time you worked with a difficult team member.",
+      "Tell me about a time you had to meet a tight deadline.",
+      "Where do you see yourself in five years?",
+      "Why are you leaving your current job?",
+      "Do you have any questions for us?"
+    ],
+    "tips": "For 'Tell me about yourself,' use a present-past-future structure: what you do now, relevant past experience, and why you're excited about this specific role. Always prepare 2-3 thoughtful questions to ask the interviewer \u2014 it signals genuine interest."
+  },
+  "hr_guidelines": {
+    "entry_level": "Fresher/entry-level candidates are evaluated primarily on fundamentals, learning agility, projects/internships, and cultural fit rather than deep experience. Be ready to explain academic or personal projects in detail, including your specific contribution.",
+    "mid_level": "Mid-level candidates (2-5 years) are expected to show independent ownership of projects, solid technical depth, and early signs of mentoring or cross-functional collaboration. Quantify your impact wherever possible.",
+    "senior_level": "Senior candidates (5+ years) are evaluated on strategic thinking, leadership/influence without authority, ability to navigate ambiguity, and track record of mentoring or driving org-level outcomes. Expect deeper system design/strategy questions and less emphasis on syntax-level technical trivia.",
+    "general_etiquette": "Research the company's products, recent news, and mission before the interview. Arrive/join 5 minutes early. Maintain good eye contact (or camera presence for virtual interviews). Send a short thank-you note within 24 hours reiterating interest and one specific point from the conversation."
+  }
+}

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+venv/
+.DS_Store
+data/embeddings_cache.json
+data/app.db
